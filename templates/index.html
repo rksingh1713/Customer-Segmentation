@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation AI - Full Screen Experience</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Advanced AI-powered customer segmentation system with full-screen immersive experience">
+    <meta name="theme-color" content="#667eea">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-brain header-icon"></i>
+                <h1>🚀 AI Customer Segmentation</h1>
+                <p>Advanced Machine Learning Powered Customer Analytics & Insights</p>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Real-time Analysis</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Powered</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span>Customer Intelligence</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="prediction-card">
+                <div class="card-header">
+                    <i class="fas fa-user-analytics"></i>
+                    <h2>🎯 Customer Profile Analysis</h2>
+                    <p class="card-subtitle">Enter customer details for AI-powered segmentation prediction</p>
+                </div>
+
+                <form action="{{ url_for('predict') }}" method="POST" class="prediction-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="gender">
+                                <i class="fas fa-venus-mars"></i>
+                                Gender
+                            </label>
+                            <select name="gender" id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="0">Male</option>
+                                <option value="1">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">
+                                <i class="fas fa-birthday-cake"></i>
+                                Age
+                            </label>
+                            <input type="number" name="age" id="age" max="100" placeholder="Enter your age" required>
+                            <span class="input-helper">Age in years (must be 18 or above)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="income">
+                                <i class="fas fa-dollar-sign"></i>
+                                Annual Income
+                            </label>
+                            <input type="number" name="income" id="income" min="0" max="200" placeholder="e.g., 50" required>
+                            <span class="input-helper">Income in thousands ($k)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="score">
+                                <i class="fas fa-star"></i>
+                                Spending Score
+                            </label>
+                            <input type="number" name="score" id="score" min="1" max="100" placeholder="e.g., 75" required>
+                            <span class="input-helper">Score from 1 to 100</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <i class="fas fa-magic"></i>
+                        🚀 Analyze with AI
+                    </button>
+                </form>
+
+
+            </div>
+
+            <div class="info-section">
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-database"></i>
+                        <h3>Data Driven</h3>
+                        <p>Analysis based on customer demographics and spending patterns</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>ML Powered</h3>
+                        <p>Advanced machine learning algorithms for accurate segmentation</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Business Insights</h3>
+                        <p>Actionable insights to improve customer targeting strategies</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+       
+    </div>
+
+    <!-- Results Panel Overlay -->
+    {% if prediction_text %}
+    <div class="results-overlay" id="resultsOverlay"></div>
+    
+    <!-- Slide-in Results Panel -->
+    <div class="results-panel" id="resultsPanel">
+        <div class="results-panel-header">
+            <div class="results-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>🎯 AI Prediction Result</h2>
+            </div>
+            <button class="close-results-btn" onclick="hideResultsPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="results-panel-body">
+            <div class="result-animation">
+                <div class="result-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="scanning-line"></div>
+            </div>
+            
+            <div class="result-content">
+                <div class="result-text">{{ prediction_text }}</div>
+                
+                <div class="cluster-info">
+                    <h3><i class="fas fa-users"></i> Customer Segment Analysis</h3>
+                    <div class="segment-details">
+                        {% if "Cluster 0" in prediction_text %}
+                            <div class="segment-badge cluster-0-segment">
+                                <i class="fas fa-balance-scale"></i>
+                                <h4>Conservative Spenders</h4>
+                                <p>Customers with moderate income and careful spending habits. They value quality over quantity and prefer well-researched purchases.</p>
+                                <div class="segment-stats">
+                                    <span class="stat"><i class="fas fa-chart-line"></i> Moderate Growth Potential</span>
+                                    <span class="stat"><i class="fas fa-shield-alt"></i> High Loyalty</span>
+                                    <span class="stat"><i class="fas fa-thumbs-up"></i> Quality Focused</span>
+                                </div>
+                            </div>
+                        {% elif "Cluster 1" in prediction_text %}
+                            <div class="segment-badge cluster-1-segment">
+                                <i class="fas fa-crown"></i>
+                                <h4>High Value Customers</h4>
+                                <p>Premium customers with high income and spending score. They are your most valuable segment and drive significant revenue.</p>
+                                <div class="segment-stats">
+                                    <span class="stat"><i class="fas fa-star"></i> Premium Segment</span>
+                                    <span class="stat"><i class="fas fa-trophy"></i> Top Revenue</span>
+                                    <span class="stat"><i class="fas fa-gem"></i> Luxury Focused</span>
+                                </div>
+                            </div>
+                        {% elif "Cluster 2" in prediction_text %}
+                            <div class="segment-badge cluster-2-segment">
+                                <i class="fas fa-piggy-bank"></i>
+                                <h4>Budget Conscious</h4>
+                                <p>Smart shoppers with strategic spending patterns. They look for value deals and are price-sensitive but loyal when satisfied.</p>
+                                <div class="segment-stats">
+                                    <span class="stat"><i class="fas fa-tags"></i> Deal Seekers</span>
+                                    <span class="stat"><i class="fas fa-calculator"></i> Price Sensitive</span>
+                                    <span class="stat"><i class="fas fa-heart"></i> Value Conscious</span>
+                                </div>
+                            </div>
+                        {% elif "Cluster 3" in prediction_text %}
+                            <div class="segment-badge cluster-3-segment">
+                                <i class="fas fa-rocket"></i>
+                                <h4>Potential Customers</h4>
+                                <p>High-income customers with untapped spending potential. Perfect opportunity for targeted marketing and engagement campaigns.</p>
+                                <div class="segment-stats">
+                                    <span class="stat"><i class="fas fa-target"></i> Growth Opportunity</span>
+                                    <span class="stat"><i class="fas fa-arrow-up"></i> High Potential</span>
+                                    <span class="stat"><i class="fas fa-lightbulb"></i> Engagement Ready</span>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="segment-badge cluster-4-segment">
+                                <i class="fas fa-diamond"></i>
+                                <h4>Premium Segment</h4>
+                                <p>Elite customers with exceptional spending patterns. They represent the pinnacle of customer value and brand advocacy.</p>
+                                <div class="segment-stats">
+                                    <span class="stat"><i class="fas fa-medal"></i> Elite Status</span>
+                                    <span class="stat"><i class="fas fa-infinity"></i> Premium Value</span>
+                                    <span class="stat"><i class="fas fa-magic"></i> Brand Advocates</span>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="action-recommendations">
+                    <h3><i class="fas fa-lightbulb"></i> Recommended Actions</h3>
+                    <div class="recommendations-grid">
+                        {% if "Cluster 0" in prediction_text %}
+                            <div class="recommendation">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>Focus on value-based marketing and quality assurance</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-handshake"></i>
+                                <span>Build trust through testimonials and reviews</span>
+                            </div>
+                        {% elif "Cluster 1" in prediction_text %}
+                            <div class="recommendation">
+                                <i class="fas fa-vip"></i>
+                                <span>Offer VIP treatment and exclusive premium products</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-concierge-bell"></i>
+                                <span>Provide personalized concierge services</span>
+                            </div>
+                        {% elif "Cluster 2" in prediction_text %}
+                            <div class="recommendation">
+                                <i class="fas fa-percent"></i>
+                                <span>Provide budget-friendly offers and discounts</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Create seasonal sales and bundle deals</span>
+                            </div>
+                        {% elif "Cluster 3" in prediction_text %}
+                            <div class="recommendation">
+                                <i class="fas fa-bullseye"></i>
+                                <span>Launch targeted engagement campaigns</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-gift"></i>
+                                <span>Offer incentives to increase spending frequency</span>
+                            </div>
+                        {% else %}
+                            <div class="recommendation">
+                                <i class="fas fa-crown"></i>
+                                <span>Maintain elite status with luxury experiences</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-sparkles"></i>
+                                <span>Exclusive access to limited edition products</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-panel-footer">
+            <button class="analyze-again-btn" onclick="hideResultsPanel()">
+                <i class="fas fa-redo"></i>
+                Analyze Another Customer
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Information Box -->
+    <div class="info-box" id="infoBox">
+        <i class="fas fa-info-circle"></i>
+        <span>Project Info</span>
+    </div>
+
+    <!-- Information Popup Modal -->
+    <div class="info-modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-pie"></i> Customer Segmentation Project</h2>
+                <span class="close-btn" id="closeBtn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section-modal">
+                    <h3><i class="fas fa-bullseye"></i> Project Purpose</h3>
+                    <p>This is an AI-powered customer segmentation system that divides customers into different groups based on their behavior and demographics for better business insights and targeted marketing strategies.</p>
+                </div>
+
+                <div class="info-section-modal">
+                    <h3><i class="fas fa-cogs"></i> How It Works</h3>
+                    <ul>
+                        <li><strong>K-Means Clustering:</strong> Uses Machine Learning algorithm to group similar customers together based on their characteristics</li>
+                        <li><strong>Data Analysis:</strong> Analyzes historical mall customer data to identify patterns and behavioral trends</li>
+                        <li><strong>Feature Scaling:</strong> Standardizes all input values to ensure accurate and consistent predictions</li>
+                        <li><strong>Real-time Prediction:</strong> Instantly predicts customer segment when new customer data is entered</li>
+                    </ul>
+                </div>
+
+                <div class="info-section-modal">
+                    <h3><i class="fas fa-chart-line"></i> Business Use Cases</h3>
+                    <div class="use-cases">
+                        <div class="use-case">
+                            <i class="fas fa-bullhorn"></i>
+                            <div>
+                                <h4>Targeted Marketing</h4>
+                                <p>Create specific marketing campaigns tailored for different customer segments to increase conversion rates</p>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <i class="fas fa-gift"></i>
+                            <div>
+                                <h4>Personalized Offers</h4>
+                                <p>Provide customized offers and discounts based on customer segment preferences and spending behavior</p>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Customer Retention</h4>
+                                <p>Identify high-value customers and develop targeted retention strategies to reduce churn rates</p>
+                            </div>
+                        </div>
+                        <div class="use-case">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>
+                                <h4>Business Strategy</h4>
+                                <p>Make data-driven business decisions based on deep customer insights and behavioral patterns</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section-modal">
+                    <h3><i class="fas fa-database"></i> Data Analysis Details</h3>
+                    <div class="analysis-grid">
+                        <div class="analysis-item">
+                            <i class="fas fa-female"></i>
+                            <h4>Gender Analysis</h4>
+                            <p>Analyzes male vs female spending patterns and shopping preferences to understand gender-based behaviors</p>
+                        </div>
+                        <div class="analysis-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h4>Age Groups</h4>
+                            <p>Identifies shopping behaviors and trends across different age demographics for age-targeted strategies</p>
+                        </div>
+                        <div class="analysis-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <h4>Income Levels</h4>
+                            <p>Analyzes spending capacity and preferences based on income brackets for better pricing strategies</p>
+                        </div>
+                        <div class="analysis-item">
+                            <i class="fas fa-star"></i>
+                            <h4>Spending Score</h4>
+                            <p>Measures customer loyalty and engagement levels to identify the most valuable customer relationships</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section-modal">
+                    <h3><i class="fas fa-layer-group"></i> Customer Segments</h3>
+                    <div class="segments-grid">
+                        <div class="segment-item cluster-0-bg">
+                            <h4>Conservative Spenders</h4>
+                            <p>Moderate income, careful spending - Focus on value-based marketing</p>
+                        </div>
+                        <div class="segment-item cluster-1-bg">
+                            <h4>High Value Customers</h4>
+                            <p>High income, high spending - Premium products और VIP treatment</p>
+                        </div>
+                        <div class="segment-item cluster-2-bg">
+                            <h4>Budget Conscious</h4>
+                            <p>Lower income, strategic spending - Budget-friendly offers</p>
+                        </div>
+                        <div class="segment-item cluster-3-bg">
+                            <h4>Potential Customers</h4>
+                            <p>Good income but low spending - Represents growth opportunity through targeted engagement campaigns</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section-modal">
+                    <h3><i class="fas fa-lightbulb"></i> Key Benefits</h3>
+                    <div class="benefits-list">
+                        <span class="benefit-tag">✅ Increased Sales Revenue</span>
+                        <span class="benefit-tag">✅ Enhanced Customer Understanding</span>
+                        <span class="benefit-tag">✅ Optimized Marketing ROI</span>
+                        <span class="benefit-tag">✅ Improved Customer Satisfaction</span>
+                        <span class="benefit-tag">✅ Data-Driven Decision Making</span>
+                        <span class="benefit-tag">✅ Competitive Market Advantage</span>
+                        <span class="benefit-tag">✅ Reduced Customer Churn</span>
+                        <span class="benefit-tag">✅ Better Resource Allocation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive features
+        document.querySelector('.prediction-form').addEventListener('submit', function(e) {
+            // Validate age before submission
+            const ageValue = parseInt(document.getElementById('age').value);
+            const ageField = document.getElementById('age');
+            const helper = ageField.nextElementSibling;
+            
+            if (ageValue < 18) {
+                e.preventDefault(); // Stop form submission
+                helper.textContent = '❌ Age must be 18 or above to proceed';
+                helper.style.color = '#ef4444';
+                ageField.style.borderColor = '#ef4444';
+                ageField.focus();
+                
+                // Shake animation for error
+                ageField.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    ageField.style.animation = '';
+                }, 500);
+                return false;
+            }
+            
+            const button = document.querySelector('.predict-btn');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 🤖 AI is Analyzing...';
+            button.disabled = true;
+            
+            // Add a subtle animation to the form
+            document.querySelector('.prediction-card').style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                document.querySelector('.prediction-card').style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        // Check if there's a prediction result and show the results panel
+        window.addEventListener('DOMContentLoaded', function() {
+            const predictionText = '{{ prediction_text|safe }}';
+            if (predictionText && predictionText.trim() !== '' && predictionText !== 'None') {
+                setTimeout(() => {
+                    showResultsPanel();
+                }, 500); // Small delay for better UX
+            }
+        });
+
+        function showResultsPanel() {
+            const resultsPanel = document.getElementById('resultsPanel');
+            const overlay = document.getElementById('resultsOverlay');
+            
+            if (resultsPanel && overlay) {
+                overlay.classList.add('show');
+                setTimeout(() => {
+                    resultsPanel.classList.add('show');
+                }, 100);
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function hideResultsPanel() {
+            const resultsPanel = document.getElementById('resultsPanel');
+            const overlay = document.getElementById('resultsOverlay');
+            
+            if (resultsPanel && overlay) {
+                resultsPanel.classList.remove('show');
+                setTimeout(() => {
+                    overlay.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+
+        // Input validation and formatting
+        document.getElementById('income').addEventListener('input', function(e) {
+            const value = e.target.value;
+            if (value > 200) {
+                e.target.value = 200;
+            }
+        });
+
+        document.getElementById('score').addEventListener('input', function(e) {
+            const value = e.target.value;
+            if (value > 100) {
+                e.target.value = 100;
+            } else if (value < 1 && value !== '') {
+                e.target.value = 1;
+            }
+        });
+
+        document.getElementById('age').addEventListener('input', function(e) {
+            const value = parseInt(e.target.value);
+            const ageField = e.target;
+            const helper = ageField.nextElementSibling;
+            
+            // Reset helper text and styles
+            helper.style.color = '#6b7280';
+            ageField.style.borderColor = '#e5e7eb';
+            
+            if (value > 100) {
+                e.target.value = 100;
+            } else if (value < 18 && value !== '') {
+                helper.textContent = '⚠️ Age must be 18 or above';
+                helper.style.color = '#ef4444';
+                ageField.style.borderColor = '#ef4444';
+            } else {
+                helper.textContent = 'Age in years (must be 18 or above)';
+            }
+        });
+
+        // Information box functionality
+        const infoBox = document.getElementById('infoBox');
+        const infoModal = document.getElementById('infoModal');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // Show modal when info box is clicked
+        infoBox.addEventListener('click', function() {
+            infoModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        });
+
+        // Close modal when close button is clicked
+        closeBtn.addEventListener('click', function() {
+            infoModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        });
+
+        // Close modal when clicking outside the modal content
+        infoModal.addEventListener('click', function(e) {
+            if (e.target === infoModal) {
+                infoModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (infoModal.style.display === 'flex') {
+                    infoModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+                // Also close results panel with Escape key
+                const resultsPanel = document.getElementById('resultsPanel');
+                if (resultsPanel && resultsPanel.classList.contains('show')) {
+                    hideResultsPanel();
+                }
+            }
+        });
+
+        // Close results panel when clicking on overlay
+        document.addEventListener('DOMContentLoaded', function() {
+            const overlay = document.getElementById('resultsOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', hideResultsPanel);
+            }
+        });
+    </script>
+</body>
+</html>
